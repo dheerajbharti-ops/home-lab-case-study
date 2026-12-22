@@ -1,6 +1,6 @@
 # Home lab architecture: one need, grown into a whole setup
 
-A self-hosted home setup with its services, zones, access rules and backups, and the thinking that connects them.
+A self-hosted home setup: how it was planned, budgeted and grown in stages, with its services, zones, access rules and backups.
 
 > Based on my own lab. For security, I changed the layout and swapped, added or left out some parts. I have not marked which. Use it as a design, not as a map.
 
@@ -36,6 +36,50 @@ Then came the thought that shaped the rest. One service would leave that machine
 ```
 
 Each layer is there because the one before it created a need.
+
+## Planning: what I weighed
+
+The need came first, then the options, then the choice. These were the decisions that shaped my own lab.
+
+| Question | Options | What I chose | Why |
+|---|---|---|---|
+| What should come next? | More services, or getting the existing ones used | Stop adding for a while | A review showed the household was not using the new ones |
+| How should data survive a mistake? | A mirror, or versioned copies | A mirror first, versioned copies later | A mirror alone copies the mistake too |
+| How should access rules change? | Enforce at once, or go in steps | Steps, with a way back | A wrong rule can lock out the person who set it |
+| Is a second computer needed? | Buy now, or wait | Wait | It had no regular work waiting for it |
+| Where should the equipment live? | A rack, or leave it as it is | Leave it | A rack would only have been tidier |
+
+## Budgeting in stages
+
+Do not set one large budget at the start. Put money in one stage at a time, and let each stage prove itself before paying for the next.
+
+The stages below are for the design on this page, and the sizes compare them with each other. They are not a record of what I spent.
+
+| Stage | What it pays for | Size | Spend on the next stage when |
+|---|---|---|---|
+| 1. Start | One small computer | Medium | The first service is used every week |
+| 2. Protect | Storage box, offline disk, battery backup | Large | A restore has been tested |
+| 3. Separate | Firewall and a managed switch | Medium | Gadgets can no longer reach the servers, except Jellyfin |
+| 4. Grow | More services on the same hardware | None | Someone would miss the last one added |
+| 5. Watch | A separate small device for checks and alerts | Small | It has caught a test failure |
+
+Before any purchase, one question:
+
+```
+  need  ->  options  ->  a problem that keeps coming back, with evidence?
+                              |                    |
+                             yes                   no
+                              |                    |
+                              v                    v
+                        reuse, or buy       put off, or say no
+```
+
+Two habits keep the budget honest:
+
+- **Pay for the backup with the storage.** A disk without a second copy is only half bought.
+- **Write down what you did not buy.** The second computer and the rack above are two of mine, each with its reason.
+
+I did not follow this perfectly. I wrote the buying rule after my first storage purchase, and I had been advised to wait on that one.
 
 ## The whole picture
 
@@ -161,7 +205,7 @@ A database is dumped before it is copied. A copy taken while it is being written
 
 ## What I learned from running my own
 
-- **I bought storage before I had a buying rule.** The rule should come first.
+- **The buying rule came after my first storage purchase.** It should come first.
 - **I added services before checking who would use them.** An idle machine is a reason to look around, not a reason to keep a service.
 - **A restore test caught something being skipped without any error.** The backup job had looked fine.
 - **Scope grows back.** Deciding once to stop adding things did not settle it.
