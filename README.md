@@ -1,8 +1,10 @@
-# Home lab architecture: one need, grown into a whole setup
+# Self-hosted architecture: what I chose, what I bought, what I refused
+
+> **My role:** I build small working systems so I can judge where technology pays off, where it breaks, and where a human approval gate has to stay. I am not applying for software engineering roles.
 
 A self-hosted home setup: how it was planned, budgeted and grown in stages, with its services, zones, access rules and backups.
 
-> Based on my own lab. For security, I changed the layout and swapped, added or left out some parts. I have not marked which. Use it as a design, not as a map.
+> **Why there is no live architecture diagram here:** A public diagram of a live environment is a target map. I describe the decisions, trade-offs and controls, not the exact topology or hardware — the same security rule I apply to any enterprise estate. Based on my own lab, with layout and components changed so it reads as a design, not a map.
 
 ## How it grew
 
